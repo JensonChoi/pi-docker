@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+
+docker run --rm -it \
+  --name pi-sandbox \
+  --mount type=bind,source="$PWD",target=/workspace \
+  --mount type=bind,source="$HOME/pi-docker/agent",target=/root/.pi/agent \
+  pi-sandbox "$@"
